@@ -1,0 +1,6 @@
+{
+  "name": "UZ RACER GAMES",
+  "description": "UZ RACER GAMES — yosh toifalariga moslashtirilgan 40 dan ortiq real vaqtdagi 3D poyga o'yinlari platformasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

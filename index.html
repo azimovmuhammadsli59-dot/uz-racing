@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>UZ RACER GAMES — 3D Avtopoyga O'yinlari Platformasi</title>
+    <meta name="description" content="UZ RACER GAMES — 3 yoshdan 20 yoshgacha bo'lgan foydalanuvchilar uchun 40 ta real vaqtdagi 3D poyga o'yinlari, virtual garaj va yutuqlar platformasi." />
+    <meta property="og:title" content="UZ RACER GAMES — 3D Avtopoyga O'yinlari Platformasi" />
+    <meta property="og:description" content="Yosh guruhingizga moslashtirilgan 40 ta haqiqiy 3D poyga o'yinini o'ynang, mashinangizni sozlang va chempion bo'ling." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Initial Page Loader -->
+    <div id="app-loader" class="app-loader" aria-hidden="true">
+      <div class="loader-core">
+        <div class="loader-wheel"></div>
+        <div class="loader-brand">UZ RACER GAMES</div>
+        <div class="loader-sub">3D poyga dunyosi yuklanmoqda...</div>
+      </div>
+    </div>
+
+    <!-- Onboarding / Registration Screen -->
+    <section id="onboarding-screen" class="onboarding-screen hidden" aria-label="Ro'yxatdan o'tish va yosh tanlash">
+      <div class="onboarding-bg-glow"></div>
+      <div class="onboarding-container">
+        <div class="onboarding-brand-header">
+          <div class="brand-mark">UZ RACER GAMES</div>
+          <p class="onboarding-tagline">O'zbekistondagi ilk yoshga mos 3D avtopoyga platformasi</p>
+        </div>
+
+        <!-- Step 1: Age Group Selection -->
+        <div id="onboarding-step-age" class="onboarding-step active">
+          <div class="step-heading">
+            <span class="step-kicker">1-qadam · Yosh toifasini tanlang</span>
+            <h1>Yoshingiz nechada?</h1>
+            <p>Har bir yosh guruhi uchun alohida 10 ta maxsus 3D poyga o'yini tayyorlangan.</p>
+          </div>
+
+          <div class="age-cards-grid" id="age-cards-grid">
+            <button type="button" class="age-card" data-age="3-5">
+              <div class="age-card-media">
+                <img src="/src/assets/images/age_card_kids_3_5_1796706697446.jpg" alt="3–5 yoshli bolalar uchun rangli poyga" referrerpolicy="no-referrer" />
+                <div class="age-card-scrim"></div>
+              </div>
+              <div class="age-card-body">
+                <div class="age-card-meta">Kichkintoylar · 10 ta o'yin</div>
+                <h2>3–5 yosh</h2>
+                <p>Rang-barang, xavfsiz, juda oson boshqaruvli va quvnoq multfilm poygalari.</p>
+              </div>
+            </button>
+
+            <button type="button" class="age-card" data-age="6-9">
+              <div class="age-card-media">
+                <img src="/src/assets/images/age_card_junior_6_9_1796706697715.jpg" alt="6–9 yoshli bolalar uchun sarguzasht poygalar" referrerpolicy="no-referrer" />
+                <div class="age-card-scrim"></div>
+              </div>
+              <div class="age-card-body">
+                <div class="age-card-meta">Yosh poygachilar · 10 ta o'yin</div>
+                <h2>6–9 yosh</h2>
+                <p>Tangalar yig'ish, sakrash tramplinlari, monster mashinalar va qiziqarli trassalar.</p>
+              </div>
+            </button>
+
+            <button type="button" class="age-card" data-age="10-15">
+              <div class="age-card-media">
+                <img src="/src/assets/images/age_card_teen_10_15_1796706697699.jpg" alt="10–15 yoshli o'smirlar uchun drift va shahar poygasi" referrerpolicy="no-referrer" />
+                <div class="age-card-scrim"></div>
+              </div>
+              <div class="age-card-body">
+                <div class="age-card-meta">O'smirlar · 10 ta o'yin</div>
+                <h2>10–15 yosh</h2>
+                <p>Tezkor shahar driftlari, nitro kuchaytirgich, raqiblar bilan poyga va kameralar.</p>
+              </div>
+            </button>
+
+            <button type="button" class="age-card" data-age="16-20">
+              <div class="age-card-media">
+                <img src="/src/assets/images/age_card_pro_16_20_1796706699544.jpg" alt="16–20 yoshlilar uchun professional simulyator" referrerpolicy="no-referrer" />
+                <div class="age-card-scrim"></div>
+              </div>
+              <div class="age-card-body">
+                <div class="age-card-meta">Pro simulyator · 10 ta o'yin</div>
+                <h2>16–20 yosh</h2>
+                <p>Realistik fizika, ob-havo o'zgarishlari, tun-kun sikli va GT chempionatlari.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Name Input -->
+        <div id="onboarding-step-name" class="onboarding-step hidden">
+          <div class="step-heading">
+            <span class="step-kicker">2-qadam · Haydovchi profili</span>
+            <h1>Ismingizni kiriting</h1>
+            <p id="selected-age-summary">Tanlangan toifa: 10–15 yosh</p>
+          </div>
+
+          <form id="onboarding-name-form" class="name-form" novalidate>
+            <div class="input-group">
+              <label for="player-name-input">Poygachi ismi yoki laqabi</label>
+              <input
+                type="text"
+                id="player-name-input"
+                name="playerName"
+                maxlength="24"
+                autocomplete="off"
+                placeholder="Masalan: Jasur, Sardor, Malika..."
+                required
+              />
+              <span id="name-error-msg" class="form-error hidden"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="back-to-age-btn" class="btn-secondary">Orqaga</button>
+              <button type="submit" class="btn-primary">Davom etish</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: Personalized Welcome Transition -->
+        <div id="onboarding-step-welcome" class="onboarding-step hidden">
+          <div class="welcome-celebration">
+            <div class="welcome-emblem">🏁</div>
+            <h1 id="welcome-user-title">Xush kelibsiz!</h1>
+            <p id="welcome-user-subtitle">Sizning shaxsiy 3D garajingiz va 10 ta maxsus poyga o'yiningiz tayyor.</p>
+            <button type="button" id="enter-platform-btn" class="btn-primary btn-lg">Platformaga kirish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Application Shell -->
+    <div id="main-app" class="main-app hidden">
+      <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+      <header class="top-bar">
+        <a href="#bosh-sahifa" class="brand-logo" data-nav="home">UZ RACER GAMES</a>
+
+        <nav class="main-nav" aria-label="Asosiy menyu">
+          <button type="button" class="nav-link active" data-nav="home">Bosh sahifa</button>
+          <button type="button" class="nav-link" data-nav="all">Barcha o'yinlar</button>
+          <button type="button" class="nav-link" data-nav="garage">Virtual garaj</button>
+          <button type="button" class="nav-link" data-nav="profile">Mening profilim</button>
+          <button type="button" class="nav-link" data-nav="settings">Sozlamalar</button>
+        </nav>
+
+        <div class="top-bar-action">
+          <button type="button" id="header-profile-btn" class="user-action-btn" data-nav="profile">
+            <span id="header-user-name" class="truncate-name">Poygachi</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Menyuni ochish" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden">
+        <button type="button" class="mobile-nav-item active" data-nav="home">Bosh sahifa</button>
+        <button type="button" class="mobile-nav-item" data-nav="all">Barcha o'yinlar</button>
+        <button type="button" class="mobile-nav-item" data-nav="new">Yangi o'yinlar</button>
+        <button type="button" class="mobile-nav-item" data-nav="popular">Mashhur o'yinlar</button>
+        <button type="button" class="mobile-nav-item" data-nav="favorites">Sevimli o'yinlar</button>
+        <button type="button" class="mobile-nav-item" data-nav="garage">Virtual garaj</button>
+        <button type="button" class="mobile-nav-item" data-nav="profile">Mening profilim</button>
+        <button type="button" class="mobile-nav-item" data-nav="settings">Sozlamalar</button>
+      </div>
+
+      <!-- Main Content Container -->
+      <main class="app-content">
+        <!-- HOME & CATALOG VIEW -->
+        <section id="view-home" class="app-view active">
+          <!-- Hero Showcase with Live 3D Car Canvas -->
+          <div class="hero-section">
+            <div class="hero-backdrop-img">
+              <img src="/src/assets/images/hero_uz_racer_flagship_1796706697235.jpg" alt="UZ RACER GAMES 3D poyga arenasining ko'rinishi" referrerpolicy="no-referrer" />
+              <div class="hero-scrim"></div>
+            </div>
+
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <div class="hero-kicker" id="hero-user-greeting">Salom, Poygachi · 10–15 yosh toifasi</div>
+                <h1 class="hero-title">Haqiqiy 3D poygalar olamiga xush kelibsiz</h1>
+                <p class="hero-description">
+                  Yoshingizga mos 10 ta noyob 3D avtomobil o'yini, dinamik trassalar, tangalar va shaxsiy sport avtomobilingizni sozlash imkoniyati bir joyda.
+                </p>
+                <div class="hero-cta-row">
+                  <button type="button" id="hero-quick-play-btn" class="btn-primary btn-lg">Tezkor poygani boshlash</button>
+                  <button type="button" class="btn-secondary btn-lg" data-nav="garage">Garajga kirish</button>
+                </div>
+                <div class="hero-stats-inline">
+                  <span><strong id="stat-coins-hero" class="tabular-nums">250</strong> tanga</span>
+                  <span aria-hidden="true">·</span>
+                  <span><strong id="stat-races-hero" class="tabular-nums">0</strong> poyga</span>
+                  <span aria-hidden="true">·</span>
+                  <span><strong id="stat-age-games-count" class="tabular-nums">10</strong> ta shaxsiy o'yin</span>
+                </div>
+              </div>
+
+              <div class="hero-3d-stage">
+                <div id="hero-3d-mount" class="hero-3d-mount" aria-label="3D avtomobil modeli ko'rgazmasi"></div>
+                <div class="hero-3d-caption">
+                  <span id="hero-car-label">Sizning poyga mashinangiz</span>
+                  <span aria-hidden="true">·</span>
+                  <button type="button" class="text-link-btn" data-nav="garage">Rang va g'ildirakni o'zgartirish</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Section Tabs & Search / Filter Toolbar -->
+          <div class="catalog-toolbar">
+            <div class="section-tabs" role="tablist" aria-label="O'yin bo'limlari">
+              <button type="button" class="section-tab active" data-section="age" role="tab">Sizning yoshingiz uchun</button>
+              <button type="button" class="section-tab" data-section="new" role="tab">Yangi o'yinlar</button>
+              <button type="button" class="section-tab" data-section="popular" role="tab">Mashhur o'yinlar</button>
+              <button type="button" class="section-tab" data-section="favorites" role="tab">Sevimli o'yinlar</button>
+              <button type="button" class="section-tab" data-section="all" role="tab">Barcha 40 o'yin</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="game-search-input" placeholder="O'yin nomini qidiring..." aria-label="O'yin qidirish" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="category-filter-bar" id="category-filter-bar" role="group" aria-label="Janr bo'yicha saralash">
+            <button type="button" class="filter-btn active" data-category="all">Barcha o'yinlar</button>
+            <button type="button" class="filter-btn" data-category="3D poyga">3D poyga</button>
+            <button type="button" class="filter-btn" data-category="Shahar poygasi">Shahar poygasi</button>
+            <button type="button" class="filter-btn" data-category="Drift">Drift</button>
+            <button type="button" class="filter-btn" data-category="Off-road">Off-road</button>
+            <button type="button" class="filter-btn" data-category="Formula">Formula</button>
+            <button type="button" class="filter-btn" data-category="Sarguzasht">Sarguzasht</button>
+          </div>
+
+          <!-- Age Group Quick Switcher Info Strip -->
+          <div class="collection-header-row">
+            <div>
+              <h2 id="catalog-section-title">Sizning yoshingizga mos 3D o'yinlar</h2>
+              <p id="catalog-section-subtitle" class="muted-text">Tanlangan yosh guruhi uchun maxsus yaratilgan 10 ta o'yin</p>
+            </div>
+            <div class="catalog-count tabular-nums" id="catalog-result-count">10 ta o'yin</div>
+          </div>
+
+          <!-- Games Grid -->
+          <div id="games-grid" class="games-grid"></div>
+
+          <!-- Empty State -->
+          <div id="games-empty-state" class="empty-state hidden">
+            <h3>Mos o'yin topilmadi</h3>
+            <p>Qidiruv so'zini yoki tanlangan janr filtrini o'zgartirib ko'ring.</p>
+            <button type="button" id="reset-filters-btn" class="btn-secondary">Filtrlarni tozalash</button>
+          </div>
+        </section>
+
+        <!-- VIRTUAL GARAGE VIEW -->
+        <section id="view-garage" class="app-view hidden">
+          <div class="view-header-row">
+            <div>
+              <span class="step-kicker">Shaxsiy ustaxona</span>
+              <h1>Virtual garaj</h1>
+              <p class="muted-text">Poygalardan yutgan tangalaringiz evaziga avtomobilingizni zamonaviylashtiring.</p>
+            </div>
+            <div class="wallet-display">
+              <span>Balans:</span>
+              <strong id="garage-coins-display" class="tabular-nums">250</strong>
+              <span>tanga</span>
+            </div>
+          </div>
+
+          <div class="garage-layout">
+            <div class="garage-preview-panel">
+              <div id="garage-3d-mount" class="garage-3d-mount" aria-label="Garajdagi 3D avtomobil"></div>
+              <div class="garage-preview-hint">Avtomobilni aylantirish uchun sichqoncha yoki barmoq bilan suring</div>
+            </div>
+
+            <div class="garage-controls-panel" id="garage-options-container">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section id="view-profile" class="app-view hidden">
+          <div class="view-header-row">
+            <div>
+              <span class="step-kicker">Poygachi statistikasi</span>
+              <h1 id="profile-display-name">Mening profilim</h1>
+              <p id="profile-display-age" class="muted-text">Yosh toifasi: 10–15 yosh</p>
+            </div>
+            <button type="button" class="btn-secondary" data-nav="settings">Profilni tahrirlash</button>
+          </div>
+
+          <div class="profile-metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Jami tangalar</span>
+              <strong id="profile-stat-coins" class="metric-value tabular-nums">250</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">O'ynalgan o'yinlar</span>
+              <strong id="profile-stat-played" class="metric-value tabular-nums">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Yakunlangan poygalar</span>
+              <strong id="profile-stat-completed" class="metric-value tabular-nums">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Eng yuqori ball</span>
+              <strong id="profile-stat-best" class="metric-value tabular-nums">0</strong>
+            </div>
+          </div>
+
+          <div class="profile-sections-grid">
+            <div class="profile-panel">
+              <h2>Yutuqlar</h2>
+              <div id="achievements-list" class="achievements-list"></div>
+            </div>
+
+            <div class="profile-panel">
+              <h2>Sevimli o'yinlar</h2>
+              <div id="profile-favorites-list" class="profile-mini-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="app-view hidden">
+          <div class="view-header-row">
+            <div>
+              <span class="step-kicker">Platforma sozlamalari</span>
+              <h1>Sozlamalar</h1>
+              <p class="muted-text">Ismingiz, yosh toifangiz, tovush va grafika parametrlarini boshqaring.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <form id="settings-profile-form" class="settings-card">
+              <h2>Shaxsiy ma'lumotlar</h2>
+              <div class="input-group">
+                <label for="settings-name-input">Foydalanuvchi ismi</label>
+                <input type="text" id="settings-name-input" maxlength="24" required />
+              </div>
+
+              <div class="input-group">
+                <label>Yosh toifasi</label>
+                <div class="settings-age-selector" id="settings-age-selector">
+                  <button type="button" class="age-pill-btn" data-age="3-5">3–5 yosh</button>
+                  <button type="button" class="age-pill-btn" data-age="6-9">6–9 yosh</button>
+                  <button type="button" class="age-pill-btn" data-age="10-15">10–15 yosh</button>
+                  <button type="button" class="age-pill-btn" data-age="16-20">16–20 yosh</button>
+                </div>
+              </div>
+
+              <div id="settings-save-feedback" class="save-feedback hidden">O'zgarishlar saqlandi!</div>
+              <button type="submit" class="btn-primary">Saqlash</button>
+            </form>
+
+            <div class="settings-card">
+              <h2>Ovoz va boshqaruv</h2>
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>O'yin ovozlari va musiqa</strong>
+                  <p class="muted-text">Dvigatel, tormoz, to'qnashuv va fon musiqasi</p>
+                </div>
+                <button type="button" id="settings-sound-toggle" class="toggle-switch active" aria-pressed="true">Yoqilgan</button>
+              </div>
+
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Mobil sensor tugmalar</strong>
+                  <p class="muted-text">Ekranda katta boshqaruv tugmalarini doim ko'rsatish</p>
+                </div>
+                <button type="button" id="settings-touch-toggle" class="toggle-switch" aria-pressed="false">Avtomatik</button>
+              </div>
+
+              <div class="setting-divider"></div>
+
+              <div class="setting-toggle-row">
+                <div>
+                  <strong>Barcha natijalarni tozalash</strong>
+                  <p class="muted-text">Tangalar, rekordlar va profil ma'lumotlarini qayta boshlash</p>
+                </div>
+                <button type="button" id="settings-reset-data-btn" class="btn-danger">Tozalash</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <span>UZ RACER GAMES — Barcha yoshlar uchun 3D avtopoyga platformasi</span>
+          <span>Barcha huquqlar himoyalangan · 2026</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- DEDICATED FULL-SCREEN 3D GAME INTERFACE -->
+    <div id="game-overlay" class="game-overlay hidden" role="dialog" aria-modal="true" aria-label="3D o'yin maydoni">
+      <!-- 3D Game Mount -->
+      <div id="game-3d-mount" class="game-3d-mount"></div>
+
+      <!-- Loading Overlay -->
+      <div id="game-loading-screen" class="game-state-overlay">
+        <div class="game-modal-card">
+          <div class="loader-wheel"></div>
+          <h2 id="game-loading-title">O'yin yuklanmoqda...</h2>
+          <p id="game-loading-desc">3D trassa va avtomobil tayyorlanmoqda</p>
+        </div>
+      </div>
+
+      <!-- Ready / Start Briefing Overlay -->
+      <div id="game-start-screen" class="game-state-overlay hidden">
+        <div class="game-modal-card">
+          <span id="game-brief-meta" class="step-kicker">3D poyga · O'rta</span>
+          <h2 id="game-brief-title">O'yin nomi</h2>
+          <p id="game-brief-objective">Poyga maqsadi</p>
+          <div class="controls-legend">
+            <div><kbd>W</kbd> / <kbd>↑</kbd> Gaz</div>
+            <div><kbd>S</kbd> / <kbd>↓</kbd> Tormoz</div>
+            <div><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> Burilish</div>
+            <div><kbd>Shift</kbd> Nitro · <kbd>Space</kbd> Ruchnik</div>
+          </div>
+          <div class="modal-actions-row">
+            <button type="button" id="game-exit-early-btn" class="btn-secondary">Chiqish</button>
+            <button type="button" id="game-start-btn" class="btn-primary btn-lg">Boshlash</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Floating Game HUD -->
+      <div id="game-hud" class="game-hud hidden">
+        <div class="hud-top-bar">
+          <div class="hud-left-cluster">
+            <div class="hud-title-group">
+              <strong id="hud-game-title">Poyga</strong>
+              <span id="hud-game-sub" class="hud-sub">1-aylana</span>
+            </div>
+            <div class="hud-metrics-row">
+              <div class="hud-stat">
+                <span class="hud-label">Vaqt</span>
+                <span id="hud-timer" class="hud-val tabular-nums">00:00</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label" id="hud-progress-label">Aylana</span>
+                <span id="hud-progress-val" class="hud-val tabular-nums">1 / 3</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">O'rin</span>
+                <span id="hud-position" class="hud-val tabular-nums">1 / 4</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">Tangalar</span>
+                <span id="hud-coins" class="hud-val tabular-nums">+0</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">Ball</span>
+                <span id="hud-score" class="hud-val tabular-nums">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-action-buttons">
+            <button type="button" id="hud-camera-btn" class="hud-icon-btn" title="Kamerani almashtirish">Kamera</button>
+            <button type="button" id="hud-sound-btn" class="hud-icon-btn" title="Ovozni yoqish/o'chirish">Ovoz</button>
+            <button type="button" id="hud-fullscreen-btn" class="hud-icon-btn" title="To'liq ekran">Ekran</button>
+            <button type="button" id="hud-pause-btn" class="hud-icon-btn" title="Pauza">Pauza</button>
+            <button type="button" id="hud-restart-btn" class="hud-icon-btn" title="Qayta boshlash">Qayta</button>
+            <button type="button" id="hud-exit-btn" class="hud-icon-btn hud-exit-btn" title="Chiqish">Chiqish</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Event Banner (Drift / Nitro / Lap) -->
+        <div id="hud-event-banner" class="hud-event-banner hidden"></div>
+
+        <!-- Bottom Speedometer & Nitro Cluster -->
+        <div class="hud-bottom-bar">
+          <div class="speedometer-box">
+            <div class="speed-readout">
+              <span id="hud-speed" class="speed-num tabular-nums">0</span>
+              <span class="speed-unit">km/soat</span>
+            </div>
+            <div class="rpm-bar-track">
+              <div id="hud-rpm-fill" class="rpm-bar-fill"></div>
+            </div>
+            <div class="nitro-row">
+              <span>NITRO</span>
+              <div class="nitro-bar-track">
+                <div id="hud-nitro-fill" class="nitro-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Touch Controls for Mobile / Tablet -->
+        <div id="touch-controls" class="touch-controls hidden">
+          <div class="touch-left-pad">
+            <button type="button" id="touch-left" class="touch-btn touch-steer" aria-label="Chapga burilish">◀</button>
+            <button type="button" id="touch-right" class="touch-btn touch-steer" aria-label="O'ngga burilish">▶</button>
+          </div>
+          <div class="touch-right-pad">
+            <div class="touch-aux-row">
+              <button type="button" id="touch-handbrake" class="touch-btn touch-aux" aria-label="Ruchnik">DRIFT</button>
+              <button type="button" id="touch-nitro" class="touch-btn touch-nitro" aria-label="Nitro">NITRO</button>
+            </div>
+            <div class="touch-pedals-row">
+              <button type="button" id="touch-brake" class="touch-btn touch-brake" aria-label="Tormoz">TORMOZ</button>
+              <button type="button" id="touch-gas" class="touch-btn touch-gas" aria-label="Gaz">GAZ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="game-pause-screen" class="game-state-overlay hidden">
+        <div class="game-modal-card">
+          <h2>O'yin to'xtatildi</h2>
+          <p>Dam oling yoki sozlamalarni o'zgartiring.</p>
+          <div class="modal-actions-col">
+            <button type="button" id="pause-resume-btn" class="btn-primary">Davom ettirish</button>
+            <button type="button" id="pause-restart-btn" class="btn-secondary">Qayta boshlash</button>
+            <button type="button" id="pause-exit-btn" class="btn-danger">Bosh sahifaga chiqish</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completion / Finish Overlay -->
+      <div id="game-finish-screen" class="game-state-overlay hidden">
+        <div class="game-modal-card finish-card">
+          <div id="finish-trophy" class="finish-trophy">🏆</div>
+          <h2 id="finish-title">Marra bosib o'tildi!</h2>
+          <p id="finish-subtitle">Ajoyib natija ko'rsatdingiz!</p>
+
+          <div class="finish-stats-grid">
+            <div class="finish-stat">
+              <span>O'rin</span>
+              <strong id="finish-rank" class="tabular-nums">1-o'rin</strong>
+            </div>
+            <div class="finish-stat">
+              <span>Vaqt</span>
+              <strong id="finish-time" class="tabular-nums">01:12</strong>
+            </div>
+            <div class="finish-stat">
+              <span>Ball</span>
+              <strong id="finish-score" class="tabular-nums">1450</strong>
+            </div>
+            <div class="finish-stat">
+              <span>Yutilgan tanga</span>
+              <strong id="finish-coins" class="tabular-nums">+75</strong>
+            </div>
+          </div>
+
+          <div id="finish-achievement-box" class="finish-achievement hidden"></div>
+
+          <div class="modal-actions-row">
+            <button type="button" id="finish-exit-btn" class="btn-secondary">Bosh sahifa</button>
+            <button type="button" id="finish-garage-btn" class="btn-secondary">Garaj</button>
+            <button type="button" id="finish-replay-btn" class="btn-primary">Qayta o'ynash</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
